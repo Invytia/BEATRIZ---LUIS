@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatriz & Luis · Matrimonio Civil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --verde:#2f4a3a; --verde-osc:#1f3328; --salvia:#9fb39a;
+  --marfil:#f6f0e4; --beige:#e9dfca; --rosa:#d9a7a0; --dorado:#b8955a; --texto:#2b2b27;
+  --serif:'Cormorant Garamond','Georgia','Times New Roman',serif;
+  --script:'Pinyon Script','Snell Roundhand',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--texto);background:var(--verde-osc);
+  background-image:radial-gradient(circle at 20% 10%,#3b5a47 0,transparent 45%),radial-gradient(circle at 80% 90%,#2a4535 0,transparent 50%);
+  line-height:1.5;overflow-x:hidden}
+body{position:relative}
+body::after{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.32;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .95 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.wrap{max-width:520px;margin:0 auto;padding:28px 16px 70px}
+.caps{text-transform:uppercase;letter-spacing:.3em;font-size:.82rem;font-weight:500}
+
+/* ---------- ANIMACIONES DE APARICIÓN ---------- */
+.a{opacity:0;transition:opacity 1.1s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter 1.1s ease var(--d,0s)}
+.a-up{transform:translateY(34px)}
+.a-zoom{transform:scale(.93)}
+.a-blur{filter:blur(10px);transform:translateY(14px)}
+.a-left{transform:translateX(-46px)}
+.a-right{transform:translateX(46px)}
+.a.on{opacity:1;transform:none;filter:none}
+.a-track{letter-spacing:.7em;transition:opacity 1.6s ease var(--d,0s),letter-spacing 1.8s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter 1.4s ease var(--d,0s)}
+.a-track.on{letter-spacing:.22em}
+.linea{display:block;height:1px;width:0;background:var(--dorado);margin:18px auto;transition:width 1.4s ease var(--d,0s)}
+.linea.on{width:70px}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(47,74,58,.45)}50%{box-shadow:0 0 0 9px rgba(47,74,58,0)}}
+@media (prefers-reduced-motion:reduce){.a,.linea,.cal .d,.cuenta .t{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}.a-track{letter-spacing:.22em!important}.linea{width:70px!important}}
+
+/* ---------- BLOQUES ---------- */
+.papel{position:relative;background:var(--marfil);padding:64px 28px;text-align:center;margin-bottom:28px;
+  box-shadow:0 14px 30px rgba(0,0,0,.35);border-radius:4px}
+h1{font-weight:500;font-size:clamp(2.6rem,13vw,4.2rem);letter-spacing:.22em;line-height:1.1;text-transform:uppercase}
+.amp{font-family:var(--script);font-size:4rem;color:var(--dorado);line-height:1;margin:6px 0}
+.sub{margin-bottom:34px;color:#555}
+.sep{width:1px;height:38px;background:var(--dorado);display:inline-block;vertical-align:middle;margin:0 14px}
+.fecha-row{display:flex;align-items:center;justify-content:center;margin:22px 0 10px}
+.dia-num{font-size:3rem;font-weight:500;line-height:1}
+h2{font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:1.5rem;margin-bottom:6px}
+.script{font-family:var(--script);font-size:2.6rem;color:var(--dorado);margin-bottom:14px;line-height:1.1}
+.btn{display:inline-block;margin-top:20px;padding:13px 30px;border:1px solid var(--dorado);border-radius:40px;color:inherit;text-decoration:none;
+  letter-spacing:.25em;text-transform:uppercase;font-size:.78rem;font-family:var(--serif);font-weight:600;background:transparent;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--dorado);color:#fff}
+.btn.solid{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.solid:hover{background:var(--verde-osc)}
+.card{background:var(--marfil);padding:38px 24px;margin-bottom:28px;text-align:center;border:1px solid var(--dorado);outline:6px solid var(--marfil);outline-offset:-14px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.foto{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin-bottom:28px;border:8px solid var(--marfil);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border:5px solid var(--marfil)}
+.galeria img:first-child{grid-column:span 2;aspect-ratio:16/10}
+.hora{font-size:1.9rem;font-weight:500;margin:4px 0}
+
+/* ---------- CUENTA ATRÁS ---------- */
+.cuenta-box{background:linear-gradient(160deg,var(--verde) 0%,var(--verde-osc) 100%);color:var(--marfil);padding:42px 14px 36px;margin-bottom:28px;text-align:center;
+  border:1px solid var(--dorado);outline:1px solid rgba(184,149,90,.45);outline-offset:-9px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.cuenta-box .script{color:#d8bd8a;margin-bottom:22px}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+.cuenta .t{padding:6px 0;opacity:0;transform:translateY(18px) scale(.9);transition:all .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.15s + .2s)}
+.cuenta.on .t{opacity:1;transform:none}
+.cuenta .t+.t{border-left:1px solid rgba(184,149,90,.5)}
+.cuenta b{display:block;font-size:clamp(2.2rem,11vw,3.2rem);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:#f3e6c9}
+.cuenta span{display:block;margin-top:10px;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#d8bd8a}
+
+/* ---------- CALENDARIO ---------- */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:18px auto 0;max-width:340px}
+.cal .h{font-size:.75rem;letter-spacing:.1em;color:var(--dorado);font-weight:600}
+.cal .d{padding:8px 0;font-size:1.05rem;opacity:0;transform:scale(.4);transition:all .5s cubic-bezier(.2,.8,.3,1.3) calc(var(--i)*22ms)}
+.cal.on .d{opacity:1;transform:none}
+.cal .sel{background:var(--verde);color:#fff;border-radius:50%;font-weight:600;animation:latido 2.2s infinite 1.6s}
+
+/* ---------- UBICACIONES ---------- */
+.ubic{background:var(--marfil);margin-bottom:28px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.3);overflow:hidden}
+.ubic-img{height:250px;background:linear-gradient(to bottom,rgba(31,51,40,.35) 0%,rgba(246,240,228,0) 38%,rgba(246,240,228,.75) 80%,var(--marfil) 100%),var(--img) center/cover no-repeat,var(--beige)}
+.ubic-body{position:relative;margin-top:-70px;padding:0 24px 38px}
+.mapa{width:100%;height:230px;border:0;margin-top:18px;filter:sepia(.15) saturate(.9)}
+
+/* ---------- ITINERARIO ---------- */
+.iti{list-style:none;margin-top:26px;position:relative}
+.iti::before{content:"";position:absolute;left:50%;top:30px;bottom:30px;width:1px;background:linear-gradient(var(--dorado),rgba(184,149,90,.2))}
+.iti li{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;padding:16px 0}
+.iti .ico{width:60px;height:60px;border-radius:50%;background:var(--verde);color:#f3e6c9;display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+  border:1px solid var(--dorado);box-shadow:0 0 0 5px var(--marfil),0 0 0 6px rgba(184,149,90,.6);position:relative;z-index:1}
+.iti .hr{font-size:1.6rem;font-weight:500;text-align:right;padding-right:10px}
+.iti .ev{text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;text-align:left;padding-left:10px}
+
+/* ---------- CONFIRMACIÓN (basada en el código) ---------- */
+.glass-panel{width:100%;padding:30px 20px;margin-top:20px;text-align:left;background:rgba(255,255,255,.55);border:1px solid rgba(184,149,90,.5);border-radius:16px;box-shadow:0 12px 28px rgba(184,149,90,.18)}
+.form-group{margin-bottom:20px;width:100%}
+.form-group label{display:block;font-size:.85rem;color:var(--verde-osc);margin-bottom:8px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.form-group input[type=text],.form-group select{width:100%;padding:14px;background:rgba(255,255,255,.95);border:2px solid transparent;border-radius:8px;font-family:var(--serif);font-size:1.1rem;color:var(--texto);outline:none;transition:.3s;box-shadow:inset 0 2px 5px rgba(0,0,0,.06)}
+.form-group input[type=text]:focus,.form-group select:focus{border-color:var(--dorado);box-shadow:0 0 15px rgba(184,149,90,.3)}
+.radio-container{display:flex;gap:20px}
+.radio-label{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:1.05rem;font-weight:500}
+.pase{display:none;text-align:center;margin-bottom:26px;border-bottom:1px solid rgba(184,149,90,.4);padding-bottom:22px}
+.pase h3{font-weight:500;font-size:2rem;margin:8px 0;color:var(--verde-osc)}
+.pase b{color:var(--dorado);font-size:1.7rem}
+footer{text-align:center;color:var(--beige);font-style:italic;padding-top:10px}
+
+/* ---------- ENTRADA ---------- */
+body.lock{overflow:hidden;height:100vh;height:100dvh}
+#entrada{position:fixed;inset:0;z-index:40;height:100vh;height:100dvh;background:var(--marfil);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;
+  transition:opacity 1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1),visibility 1s}
+#entrada::before{content:"";position:absolute;inset:14px;border:1px solid rgba(184,149,90,.6);pointer-events:none}
+#entrada.out{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
+#entrada h1{font-size:clamp(2.8rem,15vw,4.6rem)}
+#entrada .btn{margin-top:46px;padding:15px 34px;font-size:.82rem}
+</style>
+</head>
+<body class="lock">
+<!-- ENTRADA -->
+<section id="entrada">
+  <p class="caps sub a a-blur" style="--d:.2s">Junto a nuestras familias</p>
+  <h1 class="a a-track" style="--d:.5s">Beatriz</h1>
+  <div class="amp a a-zoom" style="--d:1s">&amp;</div>
+  <h1 class="a a-track" style="--d:1.2s">Luis</h1>
+  <p class="caps a a-blur" style="margin:44px 0 8px;font-size:.75rem;--d:1.8s">Te invitamos a nuestro</p>
+  <h2 class="a a-blur" style="--d:2s">Matrimonio Civil</h2>
+  <div class="fecha-row a a-up" style="--d:2.3s">
+    <span class="caps">Viernes</span><i class="sep"></i><span class="dia-num">18</span><i class="sep"></i><span class="caps">4:30 P. M.</span>
+  </div>
+  <p class="caps a a-blur" style="--d:2.5s">Diciembre · 2026</p>
+  <button type="button" class="btn solid a a-up" style="--d:3s" onclick="abrirInvitacion()">Mostrar invitación</button>
+</section>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="papel a a-zoom">
+    <p class="caps sub a a-blur" style="--d:.2s">Junto a nuestras familias</p>
+    <h1 class="a a-track" style="--d:.5s">Beatriz</h1>
+    <div class="amp a a-zoom" style="--d:1s">&amp;</div>
+    <h1 class="a a-track" style="--d:1.2s">Luis</h1>
+
+    <p class="caps a a-blur" style="margin:44px 0 8px;font-size:.75rem;--d:1.8s">Te invitamos a nuestro</p>
+    <h2 class="a a-blur" style="--d:2s">Matrimonio Civil</h2>
+
+    <div class="fecha-row a a-up" style="--d:2.3s">
+      <span class="caps">Viernes</span><i class="sep"></i><span class="dia-num">18</span><i class="sep"></i><span class="caps">4:30 P. M.</span>
+    </div>
+    <p class="caps a a-blur" style="--d:2.5s">Diciembre · 2026</p>
+  </section>
+
+  <!-- FOTO PORTADA -->
+  <img class="foto a a-zoom" src="assets/foto1.jpg" alt="Beatriz y Luis" onerror="this.style.display='none'">
+
+  <!-- FAMILIA -->
+  <section class="card a a-up">
+    <p class="script a a-blur">Con la bendición de</p>
+    <span class="linea"></span>
+    <p class="caps a a-blur" style="margin-bottom:8px;--d:.2s">Madre de la novia</p>
+    <p class="a a-blur" style="font-size:1.5rem;--d:.35s">Rosa María Garcés</p>
+  </section>
+
+  <!-- SAVE THE DATE + CALENDARIO -->
+  <section class="card a a-up">
+    <p class="script a a-blur">Save the date</p>
+    <h2 class="a a-blur" style="--d:.15s">Diciembre 2026</h2>
+    <div class="cal io" id="cal"></div>
+    <a class="btn a a-up" target="_blank" rel="noopener" style="--d:.3s"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Beatriz+%26+Luis&dates=20261218T163000/20261218T200000&ctz=America/Los_Angeles&location=The+Monterey+Stone+Marriage+Chapel">Agregar al calendario</a>
+  </section>
+
+  <!-- CUENTA ATRÁS -->
+  <section class="cuenta-box a a-zoom">
+    <p class="script">Faltan</p>
+    <div class="cuenta io">
+      <div class="t" style="--i:0"><b id="cd">0</b><span>Días</span></div>
+      <div class="t" style="--i:1"><b id="ch">0</b><span>Horas</span></div>
+      <div class="t" style="--i:2"><b id="cm">0</b><span>Min</span></div>
+      <div class="t" style="--i:3"><b id="cs">0</b><span>Seg</span></div>
+    </div>
+  </section>
+
+  <!-- CEREMONIA -->
+  <section class="ubic a a-up">
+    <div class="ubic-img" style="--img:url('assets/ceremonia.jpg')"></div>
+    <div class="ubic-body">
+      <p class="script a a-blur">Ceremonia civil</p>
+      <h2 class="a a-blur" style="font-size:1.25rem;--d:.15s">By the Sea Wedding &amp; The Monterey Stone Marriage Chapel</h2>
+      <p class="hora a a-blur" style="--d:.3s">4:30 p. m.</p>
+      <iframe class="mapa a a-zoom" loading="lazy" title="Mapa ceremonia" style="--d:.4s"
+        src="https://maps.google.com/maps?q=The+Monterey+Stone+Marriage+Chapel&output=embed"></iframe>
+      <a class="btn a a-up" target="_blank" rel="noopener" style="--d:.5s" href="https://maps.app.goo.gl/197xE1ss6oGYANcr6?g_st=iw">Ver en Google Maps</a>
+    </div>
+  </section>
+
+  <!-- RECEPCIÓN -->
+  <section class="ubic a a-up">
+    <div class="ubic-img" style="--img:url('assets/recepcion.jpg')"></div>
+    <div class="ubic-body">
+      <p class="script a a-blur">Recepción</p>
+      <h2 class="a a-blur" style="--d:.15s">Tarpy’s Roadhouse</h2>
+      <p class="hora a a-blur" style="--d:.3s">5:45 p. m.</p>
+      <iframe class="mapa a a-zoom" loading="lazy" title="Mapa recepción" style="--d:.4s"
+        src="https://maps.google.com/maps?q=Tarpy%27s+Roadhouse&output=embed"></iframe>
+      <a class="btn a a-up" target="_blank" rel="noopener" style="--d:.5s" href="https://maps.app.goo.gl/FLh5RkgD8Eqz6MnM6?g_st=iw">Ver en Google Maps</a>
+    </div>
+  </section>
+
+  <!-- ITINERARIO -->
+  <section class="card a a-up">
+    <p class="script a a-blur">Itinerario</p>
+    <ul class="iti">
+      <li>
+        <div class="hr a a-left" style="--d:.2s">4:30 p. m.</div>
+        <div class="ico a a-zoom" style="--d:.1s"><i class="fa-solid fa-ring"></i></div>
+        <div class="ev a a-right" style="--d:.3s">Ceremonia</div>
+      </li>
+      <li>
+        <div class="hr a a-left" style="--d:.2s">5:45 p. m.</div>
+        <div class="ico a a-zoom" style="--d:.1s"><i class="fa-solid fa-champagne-glasses"></i></div>
+        <div class="ev a a-right" style="--d:.3s">Cena</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- GALERÍA -->
+  <div class="galeria">
+    <img class="a a-zoom" src="assets/foto2.jpg" alt="" onerror="this.style.display='none'">
+    <img class="a a-left" style="--d:.15s" src="assets/foto3.jpg" alt="" onerror="this.style.display='none'">
+    <img class="a a-right" style="--d:.3s" src="assets/foto4.jpg" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <!-- CONFIRMACIÓN -->
+  <section class="papel a a-zoom" style="padding:52px 22px">
+    <p class="script a a-blur">Confirma tu asistencia</p>
+    <p class="a a-blur" style="--d:.15s">Por favor confirma a más tardar el</p>
+    <p class="hora a a-blur" style="margin-bottom:4px;--d:.25s">17 de diciembre de 2026</p>
+
+    <div class="glass-panel a a-up" style="--d:.35s">
+      <!-- PASE DINÁMICO -->
+      <div id="paseSection" class="pase">
+        <p class="caps" style="color:var(--verde);font-weight:700">Pase de entrada</p>
+        <h3 id="guestNameDisplay">Invitado Especial</h3>
+        <p style="font-size:1.15rem">Lugares reservados: <b id="guestPassesDisplay">2</b></p>
+      </div>
+
+      <!-- FORMULARIO RSVP -->
+      <form id="rsvpForm" onsubmit="return false">
+        <div id="genericRSVPInputs">
+          <div class="form-group"><label>Nombre(s):</label><input type="text" id="rsvpNombre" placeholder="Ej. Juan"></div>
+          <div class="form-group"><label>Apellido(s):</label><input type="text" id="rsvpApellido" placeholder="Ej. Pérez"></div>
+          <div class="form-group">
+            <label>¿Asistirás?:</label>
+            <select id="rsvpAsistencia">
+              <option value="">Selecciona una opción</option>
+              <option value="¡Sí, ahí estaré!">¡Sí, ahí estaré!</option>
+              <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
+            </select>
+          </div>
+        </div>
+        <div id="dynamicGuestList"></div>
+        <button type="button" onclick="sendRSVP()" class="btn solid" style="width:100%;margin-top:6px;font-size:.95rem;padding:16px;border-radius:8px">
+          <i class="fa-brands fa-whatsapp"></i> Confirmar
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="a a-blur"><p style="font-size:1.2rem">Gracias por acompañarnos en este día tan especial.</p><p class="script" style="color:var(--beige);margin-top:8px">Beatriz &amp; Luis</p></footer>
+</main>
+
+<script>
+// Cuenta atrás (18/12/2026 4:30 p. m.)
+const meta=new Date(2026,11,18,16,30,0);
+function tick(){
+  let s=Math.max(0,Math.floor((meta-new Date())/1000));
+  const d=Math.floor(s/86400);s%=86400;
+  const h=Math.floor(s/3600);s%=3600;
+  const m=Math.floor(s/60);s%=60;
+  cd.textContent=String(d).padStart(2,'0');ch.textContent=String(h).padStart(2,'0');cm.textContent=String(m).padStart(2,'0');cs.textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+// Calendario diciembre 2026
+(function(){
+  const c=document.getElementById('cal');
+  ['D','L','M','M','J','V','S'].forEach(x=>c.insertAdjacentHTML('beforeend','<div class="h">'+x+'</div>'));
+  const first=new Date(2026,11,1).getDay();
+  for(let i=0;i<first;i++)c.insertAdjacentHTML('beforeend','<div></div>');
+  for(let i=1;i<=31;i++)c.insertAdjacentHTML('beforeend','<div class="d'+(i===18?' sel':'')+'" style="--i:'+i+'">'+i+'</div>');
+})();
+
+// Animaciones de aparición
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+// La entrada se anima al cargar; el resto, al abrir la invitación
+setTimeout(()=>document.querySelectorAll('#entrada .a').forEach(el=>el.classList.add('on')),150);
+function abrirInvitacion(){
+  document.getElementById('entrada').classList.add('out');
+  document.body.classList.remove('lock');
+  window.scrollTo(0,0);
+  setTimeout(()=>document.querySelectorAll('main .a,main .io,main .linea').forEach(el=>io.observe(el)),350);
+  setTimeout(()=>document.getElementById('entrada').style.display='none',1400);
+}
+
+// Invitados dinámicos por URL: ?invitado=Familia&pases=3&nombres=Ana,Luis,Pedro
+const WHATSAPP="18317505447";
+document.addEventListener("DOMContentLoaded",()=>{
+  const p=new URLSearchParams(location.search);
+  const invitado=p.get('invitado'),pases=p.get('pases'),nombresStr=p.get('nombres');
+  if(invitado&&pases){
+    paseSection.style.display='block';
+    guestNameDisplay.textContent=invitado;
+    guestPassesDisplay.textContent=pases;
+  }
+  if(nombresStr){
+    let html='<label style="display:block;font-size:.95rem;color:var(--verde-osc);margin-bottom:15px;font-weight:600">Selecciona quiénes asisten:</label>';
+    nombresStr.split(',').forEach((n,i)=>{
+      html+=`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid rgba(184,149,90,.4)">
+        <span style="font-size:1.15rem;font-weight:500;flex:1;min-width:120px">${n.trim()}</span>
+        <div class="radio-container">
+          <label class="radio-label"><input type="radio" name="asistencia_${i}" value="Sí"> Sí</label>
+          <label class="radio-label"><input type="radio" name="asistencia_${i}" value="No"> No</label>
+        </div></div>`;
+    });
+    dynamicGuestList.innerHTML=html;
+    genericRSVPInputs.style.display='none';
+  }
+});
+
+function sendRSVP(){
+  const p=new URLSearchParams(location.search);
+  const nombresStr=p.get('nombres'),invitado=p.get('invitado');
+  let mensaje="";
+  if(nombresStr){
+    const nombres=nombresStr.split(',');
+    const si=[],no=[];let todos=true;
+    nombres.forEach((n,i)=>{
+      const o=document.querySelector(`input[name="asistencia_${i}"]:checked`);
+      if(!o)todos=false;else if(o.value==='Sí')si.push(n.trim());else no.push(n.trim());
+    });
+    if(!todos){alert("Por favor, selecciona si asiste o no cada persona de la lista.");return}
+    mensaje=`¡Hola! Somos la *${invitado||'Familia'}* y aquí está nuestra confirmación de asistencia:\n\n`;
+    if(si.length)mensaje+=`✅ *Asistirán:*\n- ${si.join('\n- ')}\n\n`;
+    if(no.length)mensaje+=`❌ *No podrán asistir:*\n- ${no.join('\n- ')}\n\n`;
+  }else{
+    const n=rsvpNombre.value.trim(),a=rsvpApellido.value.trim(),s=rsvpAsistencia.value;
+    if(!n||!a||!s){alert("Por favor, completa tu nombre, apellido y estado de asistencia.");return}
+    mensaje=`Hola Beatriz y Luis, soy *${n} ${a}*.\n\nQuiero confirmar mi respuesta a su boda: *${s}*\n\n`;
+  }
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`,'_blank');
+}
+</script>
+</body>
+</html>
